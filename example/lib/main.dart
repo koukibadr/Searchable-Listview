@@ -4,6 +4,7 @@ import 'package:example/widgets/attribute_searchable_listview.dart';
 import 'package:example/widgets/basic_searchable_listview.dart';
 import 'package:example/widgets/big_searchable_listview.dart';
 import 'package:example/widgets/expansion_searchable_listview.dart';
+import 'package:example/widgets/levenshtein_searchable_listview.dart';
 import 'package:example/widgets/sliver_searchable_listview.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -47,6 +48,7 @@ class _ExampleWidgetState extends State<ExampleWidget> {
     Tab(text: 'Sliver'),
     Tab(text: 'Expansion'),
     Tab(text: 'Attribute Search'),
+    Tab(text: 'Levenshtein Search'),
     Tab(text: 'Big Listview Search'),
   ];
 
@@ -83,6 +85,10 @@ class _ExampleWidgetState extends State<ExampleWidget> {
                 Padding(
                   padding: EdgeInsets.symmetric(vertical: 5, horizontal: 10),
                   child: AttributeSearchableListview(),
+                ),
+                Padding(
+                  padding: EdgeInsets.symmetric(vertical: 5, horizontal: 10),
+                  child: LevenshteinSearchableListview(),
                 ),
                 Padding(
                   padding: EdgeInsets.symmetric(vertical: 5, horizontal: 10),
