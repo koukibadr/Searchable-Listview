@@ -5,7 +5,6 @@ const levenshteinDistanceThreshold = 3;
 
 extension StringExtension on String {
   bool search(SearchStrategy strategy, String query) {
-    
     if (strategy == SearchStrategy.fuzzy && query.length < 3) {
       return true;
     }
@@ -28,6 +27,5 @@ extension StringExtension on String {
       case SearchStrategy.exact:
         return toLowerCase() == query.toLowerCase();
     }
-
   }
 }

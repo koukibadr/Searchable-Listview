@@ -182,7 +182,7 @@ class SearchableListState<T> extends State<SearchableList<T>> {
                 scrollDirection: widget.scrollDirection,
                 isLazyLoadingEnabled: widget.lazyLoadingEnabled,
                 list: list,
-                itemBuilder: widget.itemBuilder,
+                itemBuilder: _buildFunction,
                 isListViewSeparated: widget.separatorBuilder != null,
                 seperatorBuilder: widget.separatorBuilder,
               ),
@@ -197,11 +197,21 @@ class SearchableListState<T> extends State<SearchableList<T>> {
               scrollDirection: widget.scrollDirection,
               isLazyLoadingEnabled: widget.lazyLoadingEnabled,
               list: list,
-              itemBuilder: widget.itemBuilder,
+              itemBuilder: _buildFunction,
               isListViewSeparated: widget.separatorBuilder != null,
               seperatorBuilder: widget.separatorBuilder,
             );
     }
+  }
+
+  Widget _buildFunction(T item) {
+    if (widget.highlightPredicate != null) {
+      if (widget.highlightPredicate!(item)) {
+        // TODO implement the highlight builder function here
+        return widget.itemBuilder!(item);
+      }
+    }
+    return widget.itemBuilder!(item);
   }
 
   Widget renderExpandableListView() {
@@ -299,10 +309,15 @@ class SearchableListState<T> extends State<SearchableList<T>> {
               (context, index) => widget.emptyWidget,
               childCount: 1,
             )
-          : SliverChildBuilderDelegate(
-              (context, index) => widget.itemBuilder!(filtredListResult[index]),
-              childCount: filtredListResult.length,
-            ),
+          : SliverChildBuilderDelegate((context, index) {
+              final item = filtredListResult[index];
+              if (widget.highlightPredicate != null &&
+                  widget.highlightPredicate!(item)) {
+                // TODO implement the highlight builder function here
+                return widget.itemBuilder!(item);
+              }
+              return widget.itemBuilder!(item);
+            }, childCount: filtredListResult.length),
     );
   }
 
