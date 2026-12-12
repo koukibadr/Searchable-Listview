@@ -529,9 +529,20 @@ class SearchableList<T> extends StatefulWidget {
 
   bool isExpansionList = false;
 
-  // TODO add docs here
+  /// Callback function that receives the item to determine
+  /// if it should be highlighted.
+  ///
+  /// Optional, if not provided, no items will be highlighted.
+  ///
+  /// if [highlightBuilder] is not provided, the default itemBuilder will be used to render the item.
   final bool Function(T item)? highlightPredicate;
-  // TODO add docs here
+
+  /// Callback function that builds the highlighted widget for a given item.
+  ///
+  /// itemIndex is only correct when using expansion list,
+  /// otherwise it will be the index of the item in the filtered list.
+  ///
+  /// item is the item to be highlighted.
   late Widget Function(int itemIndex, T item)? highlightBuilder;
 
   @override

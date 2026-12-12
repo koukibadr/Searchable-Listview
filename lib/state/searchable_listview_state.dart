@@ -206,10 +206,8 @@ class SearchableListState<T> extends State<SearchableList<T>> {
   }
 
   Widget _buildFunction(T item, int index) {
-    if (widget.highlightPredicate != null) {
-      if (widget.highlightPredicate!(item)) {
-        return widget.highlightBuilder!(index, item);
-      }
+    if (widget.highlightPredicate != null && widget.highlightBuilder != null) {
+      return widget.highlightBuilder!(index, item);
     }
     return widget.itemBuilder!(item);
   }
@@ -248,7 +246,7 @@ class SearchableListState<T> extends State<SearchableList<T>> {
             children:
                 entryValueList?.map((listItem) {
                   if (widget.highlightPredicate != null &&
-                      widget.highlightPredicate!(listItem)) {
+                      widget.highlightBuilder != null) {
                     return widget.highlightBuilder!(index, listItem);
                   }
                   return widget.expansionListBuilder!(index, listItem);
@@ -316,8 +314,7 @@ class SearchableListState<T> extends State<SearchableList<T>> {
           : SliverChildBuilderDelegate((context, index) {
               final item = filtredListResult[index];
               if (widget.highlightPredicate != null &&
-                  widget.highlightPredicate!(item)) {
-                // TODO implement the highlight builder function here
+                  widget.highlightBuilder != null) {
                 return widget.highlightBuilder!(index, item);
               }
               return widget.itemBuilder!(item);
