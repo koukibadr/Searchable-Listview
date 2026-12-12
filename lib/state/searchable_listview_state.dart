@@ -182,7 +182,8 @@ class SearchableListState<T> extends State<SearchableList<T>> {
                 scrollDirection: widget.scrollDirection,
                 isLazyLoadingEnabled: widget.lazyLoadingEnabled,
                 list: list,
-                itemBuilder: _buildFunction,
+                itemBuilder: (listItem, index) =>
+                    _buildFunction(listItem, index),
                 isListViewSeparated: widget.separatorBuilder != null,
                 seperatorBuilder: widget.separatorBuilder,
               ),
@@ -197,18 +198,17 @@ class SearchableListState<T> extends State<SearchableList<T>> {
               scrollDirection: widget.scrollDirection,
               isLazyLoadingEnabled: widget.lazyLoadingEnabled,
               list: list,
-              itemBuilder: _buildFunction,
+              itemBuilder: (listItem, index) => _buildFunction(listItem, index),
               isListViewSeparated: widget.separatorBuilder != null,
               seperatorBuilder: widget.separatorBuilder,
             );
     }
   }
 
-  Widget _buildFunction(T item) {
+  Widget _buildFunction(T item, int index) {
     if (widget.highlightPredicate != null) {
       if (widget.highlightPredicate!(item)) {
-        // TODO implement the highlight builder function here
-        return widget.itemBuilder!(item);
+        return widget.highlightBuilder!(index, item);
       }
     }
     return widget.itemBuilder!(item);
@@ -249,8 +249,7 @@ class SearchableListState<T> extends State<SearchableList<T>> {
                 entryValueList?.map((listItem) {
                   if (widget.highlightPredicate != null &&
                       widget.highlightPredicate!(listItem)) {
-                    // TODO implement the highlight builder function here
-                    return widget.expansionListBuilder!(index, listItem);
+                    return widget.highlightBuilder!(index, listItem);
                   }
                   return widget.expansionListBuilder!(index, listItem);
                 }).toList() ??
@@ -319,7 +318,7 @@ class SearchableListState<T> extends State<SearchableList<T>> {
               if (widget.highlightPredicate != null &&
                   widget.highlightPredicate!(item)) {
                 // TODO implement the highlight builder function here
-                return widget.itemBuilder!(item);
+                return widget.highlightBuilder!(index, item);
               }
               return widget.itemBuilder!(item);
             }, childCount: filtredListResult.length),

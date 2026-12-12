@@ -9,7 +9,7 @@ class ListViewRendering<T> extends StatelessWidget {
   final ScrollController? scrollController;
   final Axis scrollDirection;
   final List<T> list;
-  final Widget Function(T item)? itemBuilder;
+  final Widget Function(T item, int index)? itemBuilder;
   final bool isLazyLoadingEnabled;
   final Widget Function(BuildContext context, int index)? seperatorBuilder;
   final bool isListViewSeparated;
@@ -41,7 +41,7 @@ class ListViewRendering<T> extends StatelessWidget {
         shrinkWrap: shrinkWrap,
         padding: padding,
         reverse: reverse,
-        itemBuilder: (context, index) => itemBuilder!(list[index]),
+        itemBuilder: (context, index) => itemBuilder!(list[index], index),
         separatorBuilder: seperatorBuilder!,
       );
     } else if (isLazyLoadingEnabled) {
@@ -54,7 +54,7 @@ class ListViewRendering<T> extends StatelessWidget {
         controller: scrollController,
         scrollDirection: scrollDirection,
         children: list.map((item) {
-          return itemBuilder!(item);
+          return itemBuilder!(item, list.indexOf(item));
         }).toList(),
       );
     } else {
@@ -67,7 +67,7 @@ class ListViewRendering<T> extends StatelessWidget {
         controller: scrollController,
         scrollDirection: scrollDirection,
         itemCount: list.length,
-        itemBuilder: (context, index) => itemBuilder!(list[index]),
+        itemBuilder: (context, index) => itemBuilder!(list[index], index),
       );
     }
   }
