@@ -247,6 +247,11 @@ class SearchableListState<T> extends State<SearchableList<T>> {
             controller: expansionTileControllers[index],
             children:
                 entryValueList?.map((listItem) {
+                  if (widget.highlightPredicate != null &&
+                      widget.highlightPredicate!(listItem)) {
+                    // TODO implement the highlight builder function here
+                    return widget.expansionListBuilder!(index, listItem);
+                  }
                   return widget.expansionListBuilder!(index, listItem);
                 }).toList() ??
                 [],
