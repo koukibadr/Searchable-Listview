@@ -73,6 +73,7 @@ class SearchableList<T> extends StatefulWidget {
     this.controller,
     this.searchableFields,
     this.searchStrategy = SearchStrategy.startsWith,
+    this.highlightPredicate,
   }) {
     searchTextController ??= TextEditingController();
     expansionListBuilder = null;
@@ -138,6 +139,7 @@ class SearchableList<T> extends StatefulWidget {
     this.controller,
     this.searchableFields,
     this.searchStrategy = SearchStrategy.startsWith,
+    this.highlightPredicate,
   }) {
     assert(asyncListCallback != null);
     searchTextController ??= TextEditingController();
@@ -201,6 +203,7 @@ class SearchableList<T> extends StatefulWidget {
     this.controller,
     this.searchableFields,
     this.searchStrategy = SearchStrategy.startsWith,
+    this.highlightPredicate,
   }) {
     searchTextController ??= TextEditingController();
     separatorBuilder = null;
@@ -259,6 +262,7 @@ class SearchableList<T> extends StatefulWidget {
     this.controller,
     this.searchableFields,
     this.searchStrategy = SearchStrategy.startsWith,
+    this.highlightPredicate,
   }) {
     asyncListCallback = null;
     asyncListFilter = null;
@@ -520,6 +524,9 @@ class SearchableList<T> extends StatefulWidget {
   final Key? formFieldKey;
 
   bool isExpansionList = false;
+
+  // TODO add docs here
+  final bool Function(T item)? highlightPredicate;
 
   @override
   State<SearchableList> createState() => SearchableListState<T>();
