@@ -13,4 +13,8 @@ enum SearchStrategy {
   notContain,
   notStartsWith,
   notEndsWith,
+  // Words
+  wordStartsWith,
+  wordEndsWith,
+  wordExact,
 }

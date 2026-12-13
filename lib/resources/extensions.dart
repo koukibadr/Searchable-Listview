@@ -15,6 +15,17 @@ extension SearchStrategyExtension on SearchStrategy {
         return false;
     }
   }
+
+  bool get wordRelated {
+    switch (this) {
+      case SearchStrategy.wordStartsWith:
+      case SearchStrategy.wordEndsWith:
+      case SearchStrategy.wordExact:
+        return true;
+      default:
+        return false;
+    }
+  }
 }
 
 extension StringExtension on String {
@@ -24,6 +35,10 @@ extension StringExtension on String {
     }
 
     if (strategy.isNegated && query.isEmpty) {
+      return true;
+    }
+
+    if (strategy.wordRelated && query.isEmpty) {
       return true;
     }
 
@@ -52,6 +67,18 @@ extension StringExtension on String {
         return !toLowerCase().startsWith(query.toLowerCase());
       case SearchStrategy.notEndsWith:
         return !toLowerCase().endsWith(query.toLowerCase());
+      case SearchStrategy.wordStartsWith:
+        return toLowerCase()
+            .split(' ')
+            .any((word) => word.startsWith(query.toLowerCase()));
+      case SearchStrategy.wordEndsWith:
+        return toLowerCase()
+            .split(' ')
+            .any((word) => word.endsWith(query.toLowerCase()));
+      case SearchStrategy.wordExact:
+        return toLowerCase()
+            .split(' ')
+            .any((word) => word == query.toLowerCase());
     }
   }
 }
