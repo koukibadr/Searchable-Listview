@@ -6,6 +6,7 @@ import 'package:example/widgets/big_searchable_listview.dart';
 import 'package:example/widgets/expansion_searchable_listview.dart';
 import 'package:example/widgets/highlighted_searchable_listview.dart';
 import 'package:example/widgets/levenshtein_searchable_listview.dart';
+import 'package:example/widgets/negated_searchable_listview.dart';
 import 'package:example/widgets/sliver_searchable_listview.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -52,6 +53,7 @@ class _ExampleWidgetState extends State<ExampleWidget> {
     Tab(text: 'Levenshtein Search'),
     Tab(text: 'Big Listview Search'),
     Tab(text: 'Highlighted Listview'),
+    Tab(text: 'Negated Search'),
   ];
 
   @override
@@ -99,6 +101,10 @@ class _ExampleWidgetState extends State<ExampleWidget> {
                 Padding(
                   padding: EdgeInsets.symmetric(vertical: 5, horizontal: 10),
                   child: HighlightedSearchableListview(),
+                ),
+                Padding(
+                  padding: EdgeInsets.symmetric(vertical: 5, horizontal: 10),
+                  child: NegatedSearchableListview(),
                 ),
               ],
             ),
